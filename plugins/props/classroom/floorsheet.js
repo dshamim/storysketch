@@ -55,7 +55,7 @@
   const COLOURS = { crayons: 'Crayons', pencils: 'Coloured pencils', paints: 'Paint pots + brush', mixed: 'A bit of everything' };
   CP.register({ api: 1, version: '1.0.0', pack: 'Classroom props', items: [
     { type: 'prop', id: 'floorsheet', name: 'Drawing sheet (on the floor)', cat: 'Arts',
-      colors: { line: '#9a9a9a', tape: '#f2c94c' },
+      colors: { line: '#8699ae', tape: '#f2854c' },
       params: [
         { key: 'size', label: 'Paper', type: 'select', def: 'sheet', options: { sheet: 'Sheet of paper', big: 'Big sheet, taped down', roll: 'Paper roll, rolled out' } },
         { key: 'width', label: 'Width', type: 'range', min: 120, max: 640, step: 10, def: 260 },

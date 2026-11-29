@@ -5,16 +5,17 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 import { createApp } from '../helpers/sandbox.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const { CP, FIG, STORE } = await createApp();
+const { CP, FIG } = await createApp();
+const GOLDEN_CAST = JSON.parse(fs.readFileSync(path.join(here, 'golden-cast.json'), 'utf8'));
 const sha = (v) => crypto.createHash('sha1').update(JSON.stringify(v)).digest('hex').slice(0, 16);
 const r = (v) => JSON.parse(JSON.stringify(v), (k, x) => (typeof x === 'number' ? Math.round(x * 1e6) / 1e6 : x));
 const out = { prims: {}, joints: {}, edits: {} };
-for (const c of STORE.starterCast()) for (const pr of CP.posesFor('biped')) {
+for (const c of GOLDEN_CAST) for (const pr of CP.posesFor('biped')) {
   const pose = FIG.fromPreset(c, pr);
   out.prims[`${c.id}/${pr.id}`] = sha(FIG.prims(c, { pose, expr: pr.expr || 'happy', look: 0, detach: {} }, 'main'));
   out.prims[`${c.id}/${pr.id}/limbs`] = sha(FIG.prims(c, { pose, expr: 'happy', look: 0, detach: { armL: true, legR: true } }, 'limbs'));
 }
-const c = STORE.starterCast()[0];
+const c = GOLDEN_CAST[0];
 for (const pr of CP.posesFor('biped')) { const p = FIG.fromPreset(c, pr); out.joints[pr.id] = { pose: r(p), J: r(FIG.joints(c, p)) }; out.joints[pr.id + '/mirror'] = r(FIG.mirror(c, p)); }
 const base = () => FIG.fromPreset(c, CP.posesFor('biped').find((p) => p.id === 'wave'));
 let p = base(); FIG.edit(c, p, 'ik:armR', [40, -20], { bend: 1 }); out.edits.ik = r(p);

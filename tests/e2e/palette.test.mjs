@@ -30,7 +30,7 @@ const options = (page) => page.evaluate(() => [...document.querySelectorAll('#pa
 const search = async (page, q) => { await page.keyboard.press('Control+k'); await page.keyboard.type(q); await page.waitForTimeout(60); };
 
 test('Ctrl+K opens search from anywhere (the page, a ribbon field, the designer) and closes it; Esc and the button too; focus goes back', { skip }, async () => {
-  const { page, errs, context } = await open(CLASSROOM); await page.evaluate(() => select([pg().items.find((i) => i.cast === 'teacher').id]));
+  const { page, errs, context } = await open(CLASSROOM); await page.evaluate(() => select([pg().items.find((i) => i.cast === 'reyes').id]));
   await page.keyboard.press('Control+k'); assert.equal(await shown(page, '#palette'), true); assert.equal(await page.evaluate(() => document.activeElement.id), 'pal-input'); assert.equal(await page.evaluate(() => !!document.querySelector('dialog:modal')), false, 'not a modal <dialog>');
   await page.keyboard.press('Control+k'); assert.equal(await shown(page, '#palette'), false, 'Ctrl+K again closes it');
   await page.focus('#ribbon-sel [data-rot]'); await page.keyboard.press('Control+k'); assert.equal(await shown(page, '#palette'), true, 'works while typing in a ribbon field'); await page.keyboard.press('Escape'); assert.equal(await shown(page, '#palette'), false); assert.equal(await page.evaluate(() => document.activeElement.matches('[data-rot]')), true, 'Esc gives the focus back to the field');
@@ -60,8 +60,8 @@ test('the combobox pattern: roles, expanded, controls, an active option that alw
 test('it finds and does things: styles, characters, props, text, shapes, samples, pages, tools, panels, menu actions', { skip }, async () => {
   const { page, errs, context } = await open(CLASSROOM); const run = async (q, first) => { await search(page, q); const o = await options(page); assert.ok(o.length && (!first || new RegExp(first, 'i').test(o[0])), `"${q}" -> ${o[0]}`); await page.keyboard.press('Enter'); await page.waitForTimeout(80); };
   await run('marker', 'Marker'); assert.equal(await page.evaluate(() => app.P.settings.style), 'marker');
-  await run('add character ahmed', 'Ahmed'); assert.equal(await page.evaluate(() => pg().items.some((i) => i.cast === 'ahmed')), true);
-  await run('add prop table', 'table'); assert.equal(await page.evaluate(() => pg().items.filter((i) => i.kind === 'table').length), 2);
+  await run('add character kai', 'Kai'); assert.equal(await page.evaluate(() => pg().items.some((i) => i.cast === 'kai')), true);
+  const tables0 = await page.evaluate(() => pg().items.filter((i) => i.kind === 'table').length); await run('add prop table', 'table'); assert.equal(await page.evaluate(() => pg().items.filter((i) => i.kind === 'table').length), tables0 + 1);
   await run('add text title', 'Title'); assert.equal(await page.evaluate(() => pg().items.some((i) => i.type === 'text' && i.text === 'Title')), true); await page.keyboard.press('Escape');
   await run('add a circle', 'circle'); assert.equal(await page.evaluate(() => pg().items.some((i) => i.type === 'shape' && i.shape === 'circle')), true);
   await run('draw an arrow', 'arrow'); assert.equal(await page.evaluate(() => app.tool), 'arrow'); await page.evaluate(() => setTool(null));
@@ -77,11 +77,11 @@ test('it finds and does things: styles, characters, props, text, shapes, samples
 test('on / off state shows in the results; recent things come first next time; things that no longer exist are dropped', { skip }, async () => {
   const { page, errs, context } = await open(CLASSROOM); await search(page, 'styled view'); assert.equal(await page.locator('#pal-list [role=option] >> nth=0').locator('.pal-tick svg').count(), 0, 'off: no tick'); await page.keyboard.press('Enter');
   await search(page, 'styled view'); assert.equal(await page.locator('#pal-list [role=option] >> nth=0').locator('.pal-tick svg').count(), 1, 'on: a tick'); await page.keyboard.press('Escape');
-  await search(page, 'add character lily'); await page.keyboard.press('Enter'); await page.keyboard.press('Control+k'); const rec = await options(page); assert.match(rec[0], /Lily/, 'the last thing done is first: ' + rec[0]); assert.equal(await page.evaluate(() => document.querySelector('#pal-list .pal-group').textContent), 'Recent'); await page.keyboard.press('Escape');
+  await search(page, 'add character rosa'); await page.keyboard.press('Enter'); await page.keyboard.press('Control+k'); const rec = await options(page); assert.match(rec[0], /Rosa/, 'the last thing done is first: ' + rec[0]); assert.equal(await page.evaluate(() => document.querySelector('#pal-list .pal-group').textContent), 'Recent'); await page.keyboard.press('Escape');
   const recent = () => page.evaluate(() => { const out = []; let on = false; for (const li of document.querySelectorAll('#pal-list li')) { if (li.classList.contains('pal-group')) on = li.textContent === 'Recent'; else if (on) out.push(li.textContent.trim()); } return out; });
-  await page.keyboard.press('Control+k'); assert.ok((await recent()).some((t) => /Lily/.test(t)), 'Lily is among the recent'); await page.keyboard.press('Escape');
-  await page.evaluate(() => { pg().items = pg().items.filter((i) => i.cast !== 'lily'); app.P.cast = app.P.cast.filter((c) => c.id !== 'lily'); renderAll(); }); // Lily is deleted from the book
-  await page.keyboard.press('Control+k'); const r2 = await recent(); assert.ok(!r2.some((t) => /Lily/.test(t)), 'a deleted character is no longer recent: ' + r2); assert.ok(r2.some((t) => /Styled view/.test(t)), 'the rest still is');
+  await page.keyboard.press('Control+k'); assert.ok((await recent()).some((t) => /Rosa/.test(t)), 'Rosa is among the recent'); await page.keyboard.press('Escape');
+  await page.evaluate(() => { pg().items = pg().items.filter((i) => i.cast !== 'rosa'); app.P.cast = app.P.cast.filter((c) => c.id !== 'rosa'); renderAll(); }); // Rosa is deleted from the book
+  await page.keyboard.press('Control+k'); const r2 = await recent(); assert.ok(!r2.some((t) => /Rosa/.test(t)), 'a deleted character is no longer recent: ' + r2); assert.ok(r2.some((t) => /Styled view/.test(t)), 'the rest still is');
   assert.deepEqual(errs, []); await context.close();
 });
 
@@ -100,7 +100,7 @@ test('every key the shortcut sheet lists does what its line says', { skip }, asy
   for (const k of ['T', 'R', 'O', 'Y', 'L', 'A', 'Shift+A', 'V', 'H', 'P', 'Ctrl+A', 'Ctrl+D', 'Delete', 'Ctrl+G', 'Ctrl+Shift+L', 'Ctrl+Z', 'Ctrl+Y', 'Page Up', 'Ctrl+0', 'Shift+1', 'Shift+2', 'Space+Drag', 'Ctrl+S', 'Ctrl+O', 'Ctrl+K', '?', 'F2', 'Esc']) has(k);
   const tool = () => page.evaluate(() => app.tool); for (const [key, t] of [['t', 'text'], ['r', 'box'], ['o', 'circle'], ['y', 'triangle'], ['l', 'line'], ['a', 'arrow'], ['Shift+A', 'double']]) { await page.keyboard.press(key); assert.equal(await tool(), t, key); await page.keyboard.press('Escape'); assert.equal(await tool(), null, 'Esc stops drawing'); }
   await page.keyboard.press('r'); await page.keyboard.press('v'); assert.equal(await tool(), null, 'V = select');
-  const teacher = await page.evaluate(() => pg().items.find((i) => i.cast === 'teacher').id); const it = () => page.evaluate((id) => JSON.parse(JSON.stringify(itemById(id))), teacher); const n = () => page.evaluate(() => pg().items.length);
+  const teacher = await page.evaluate(() => pg().items.find((i) => i.cast === 'reyes').id); const it = () => page.evaluate((id) => JSON.parse(JSON.stringify(itemById(id))), teacher); const n = () => page.evaluate(() => pg().items.length);
   await page.evaluate((id) => select([id]), teacher); const x0 = (await it()).x; await page.keyboard.press('ArrowRight'); await page.keyboard.press('Shift+ArrowRight'); assert.equal((await it()).x, x0 + 11, 'arrows move 1, with Shift 10');
   await page.keyboard.press('h'); assert.equal((await it()).flip, true, 'H flips'); await page.keyboard.press('h');
   const n0 = await n(); await page.keyboard.press('Control+d'); assert.equal(await n(), n0 + 1, 'Ctrl+D duplicates'); await page.keyboard.press('Delete'); assert.equal(await n(), n0, 'Delete deletes the picked (the copy)');
@@ -140,8 +140,8 @@ test('reduced motion: the overlays do not animate', { skip }, async () => {
 test('the list is never stale: a menu closed with nothing picked does not leave its items greyed out, and ticks follow what is on now', { skip }, async () => {
   const { page, errs, context } = await open(CLASSROOM);
   await page.click('#btn-edit'); await page.keyboard.press('Escape'); // the Edit menu was last looked at with nothing picked: Group is greyed out in it
-  await page.evaluate(() => select(pg().items.slice(0, 2).map((i) => i.id))); await search(page, 'group'); const o = await options(page); assert.ok(o.length && /^Group/.test(o[0]), 'Group is offered: ' + o[0]); await page.keyboard.press('Enter'); await page.waitForTimeout(80);
-  assert.equal(await page.evaluate(() => new Set(pg().items.filter((i) => app.sel.includes(i.id)).map((i) => i.group)).size === 1 && !!pg().items[0].group), true, 'and it groups');
+  await page.evaluate(() => select(pg().items.filter((i) => !i.locked).slice(0, 2).map((i) => i.id))); await search(page, 'group'); const o = await options(page); assert.ok(o.length && /^Group/.test(o[0]), 'Group is offered: ' + o[0]); await page.keyboard.press('Enter'); await page.waitForTimeout(80);
+  assert.equal(await page.evaluate(() => new Set(pg().items.filter((i) => app.sel.includes(i.id)).map((i) => i.group)).size === 1 && !!pg().items.find((i) => app.sel.includes(i.id)).group), true, 'and it groups');
   await page.evaluate(() => hideDetails()); await page.click('#details-toggle'); await search(page, 'details panel'); assert.equal(await page.locator('#pal-list [role=option] >> nth=0').locator('.pal-tick svg').count(), 1, 'Details opened from the ribbon button shows its tick'); await page.keyboard.press('Escape');
   await page.evaluate(() => hideDetails()); await search(page, 'details panel'); assert.equal(await page.locator('#pal-list [role=option] >> nth=0').locator('.pal-tick svg').count(), 0, 'and no tick when it is closed'); await page.keyboard.press('Escape');
   await page.evaluate(() => select([])); await search(page, 'duplicate'); assert.equal(await page.evaluate(() => document.querySelector('#pal-list [role=option]').getAttribute('aria-disabled')), 'true', 'Duplicate is greyed out when nothing is picked'); await page.keyboard.press('Escape');

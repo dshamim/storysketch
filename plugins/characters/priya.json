@@ -1,0 +1,17 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "id": "priya",
+  "name": "Priya (example)",
+  "color": "#5e35b1",
+  "body": "overalls",
+  "hair": "braids",
+  "hairColor": "#212121",
+  "accessories": {
+    "hat": {},
+    "scarf": {
+      "color": "#26c6da"
+    }
+  },
+  "starter": false
+}

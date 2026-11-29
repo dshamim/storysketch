@@ -23,10 +23,10 @@ await page.goto(url); await page.waitForFunction(() => typeof app !== 'undefined
 const flow = await startFlow(page, { config: { extends: 'lighthouse:default', settings: { onlyCategories: ['accessibility'], formFactor: touch ? 'mobile' : 'desktop', screenEmulation: { disabled: true } } } });
 const DESKTOP = [
   ['nothing selected', `select([]);`],
-  ['figure selected', `select([pg().items.find((i) => i.cast === 'teacher').id]);`],
+  ['figure selected', `select([pg().items.find((i) => i.cast === 'reyes').id]);`],
   ['details open', `showDetails();`],
   ['pose menu', `document.querySelector('[data-rb="pose"]').click();`],
-  ['designer', `UI.closePopover(false); openDesigner('teacher');`],
+  ['designer', `UI.closePopover(false); openDesigner('reyes');`],
   ['shapes tab', `closeDesigner(); hideDetails(); setTab('tab-shapes'); showFlyout();`],
   ['text tab', `setTab('tab-text');`], ['layers tab', `setTab('tab-layers');`], ['add-ons tab', `setTab('tab-addons');`], ['props tab', `setTab('tab-props');`],
   ['file menu', `document.querySelector('#btn-file').click();`],
@@ -42,7 +42,7 @@ const DESKTOP = [
 ];
 const TABLET = [
   ['nothing selected', `select([]);`],
-  ['figure selected + details', `select([pg().items.find((i) => i.cast === 'teacher').id]); showDetails();`],
+  ['figure selected + details', `select([pg().items.find((i) => i.cast === 'reyes').id]); showDetails();`],
   ['library sheet', `hideDetails(); setTab('tab-cast'); showFlyout();`], ['shapes sheet', `setTab('tab-shapes');`], ['layers sheet', `setTab('tab-layers');`],
   ['search open', `hideFlyout(); openPalette();`], ['shortcut sheet', `closeOverlay('palette'); openShortcuts();`],
   ['export', `closeOverlay('shortcuts'); document.querySelector('#open-export').click();`],

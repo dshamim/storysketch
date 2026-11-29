@@ -26,7 +26,7 @@ async function open(setup = CLASSROOM, ctx = { viewport: { width: 1440, height: 
   return { page, errs, context };
 }
 const CLASSROOM = `restore(STORE.fresh('project:sample-classroom')); app.page = 0; setPreview(false); renderAll(); commit();`;
-const teacher = (page) => page.evaluate(() => pg().items.find((i) => i.cast === 'teacher').id);
+const teacher = (page) => page.evaluate(() => pg().items.find((i) => i.cast === 'reyes').id);
 const visible = (page) => page.evaluate(() => !document.querySelector('#hint').hidden);
 const store = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('storysketch/hints') || '{}'));
 const pick = async (page, id) => { await page.evaluate((id) => select([id]), id); await page.waitForTimeout(900); };
@@ -41,7 +41,7 @@ test('the first time a figure is picked a small tip shows; Got it finishes it fo
   assert.equal(await visible(page), true); assert.match(await page.locator('#hint-text').innerText(), /Drag the coloured dots/); assert.equal(await page.locator('#hint').getAttribute('role'), 'status');
   await page.click('#hint-ok'); assert.equal(await visible(page), false); assert.equal((await store(page)).handles, 1);
   await page.evaluate(() => select([])); await pick(page, id); assert.equal(await visible(page), false, 'not again');
-  await page.reload(); await page.waitForFunction(() => typeof app !== 'undefined' && app.P); await page.evaluate(() => hideStart()); await page.evaluate(() => select([pg().items.find((i) => i.cast === 'teacher').id])); await page.waitForTimeout(900); assert.equal(await visible(page), false, 'not after a reload either');
+  await page.reload(); await page.waitForFunction(() => typeof app !== 'undefined' && app.P); await page.evaluate(() => hideStart()); await page.evaluate(() => select([pg().items.find((i) => i.cast === 'reyes').id])); await page.waitForTimeout(900); assert.equal(await visible(page), false, 'not after a reload either');
   assert.deepEqual(errs, []); await context.close();
 });
 

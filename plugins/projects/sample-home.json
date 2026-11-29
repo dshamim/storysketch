@@ -8,11 +8,11 @@
   "style": "crayon"
  },
  "cast": [
-  "teacher",
-  "lily",
-  "leo",
-  "sam",
-  "mia"
+  "reyes",
+  "rosa",
+  "finn",
+  "ravi",
+  "tess"
  ],
  "pages": [
   {
@@ -82,7 +82,7 @@
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 410,
      "floor": 695,
      "pose": "sit"
@@ -104,7 +104,7 @@
     },
     {
      "type": "figure",
-     "cast": "teacher",
+     "cast": "reyes",
      "x": 690,
      "floor": 695,
      "pose": "sit",
@@ -222,14 +222,14 @@
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 556,
      "floor": 700,
      "pose": "sittable"
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 884,
      "floor": 700,
      "pose": "sittable",
@@ -310,7 +310,7 @@
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 640,
      "floor": 700,
      "pose": "sit",
@@ -387,7 +387,7 @@
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 680,
      "floor": 700,
      "pose": "stand",
@@ -483,14 +483,14 @@
     },
     {
      "type": "figure",
-     "cast": "teacher",
+     "cast": "reyes",
      "x": 300,
      "floor": 700,
      "pose": "wave"
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 500,
      "floor": 700,
      "pose": "cheer"

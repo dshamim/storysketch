@@ -1,12 +1,13 @@
 {
   "api": 1,
   "version": "1.0.0",
-  "id": "mia",
-  "name": "Mia",
-  "color": "#14998f",
+  "id": "tess",
+  "name": "Tess",
+  "color": "#7cb342",
   "hair": "curlylong",
+  "hairColor": "#3e2723",
   "accessories": {
-    "glasses": {}
+    "hat": {}
   },
   "order": 5
 }

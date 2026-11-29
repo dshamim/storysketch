@@ -3,7 +3,7 @@
 CP.register({
   api: 1, version: '1.0.0',
   type: 'prop', id: 'guitar', name: 'Guitar', pack: 'Classroom props', cat: 'Arts',
-  colors: { body: '#c56a3a', line: '#6b3e1e' },
+  colors: { body: '#924625', line: '#5a2b16' },
   params: [{ key: 'strings', label: 'Strings', type: 'range', min: 3, max: 6, def: 4 }],
   draw(p, P) {
     const body = []; // figure-of-eight body

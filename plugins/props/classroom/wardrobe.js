@@ -4,7 +4,7 @@
 CP.register({
   api: 1, version: '1.0.0',
   type: 'prop', id: 'wardrobe', name: 'Clothes rack / wardrobe', pack: 'Classroom props', cat: 'Furniture',
-  colors: { frame: '#7a7a7a', wood: '#8d6e4f' },
+  colors: { frame: '#627892', wood: '#b9a074' },
   params: [
     { key: 'style', label: 'Style', type: 'select', def: 'rack', options: { rack: 'Clothes rack', wardrobe: 'Wardrobe' } },
     { key: 'wheels', label: 'Wheels', type: 'toggle', def: true, when: { style: 'rack' } },

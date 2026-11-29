@@ -25,7 +25,7 @@ const openProps = async (page) => { if (!(await page.locator('#lsearch').isVisib
 const clickTile = async (page, id) => { await openProps(page); await page.fill('#lsearch', id); await page.waitForTimeout(100); await page.locator(`#tab-props [data-add-prop="${id}"]`).click(); await page.waitForTimeout(100); };
 
 test('backdrops from the Props tab land in place, fill the page and go behind everything, in order, wherever they are added from', { skip }, async () => {
-  const { page, errs } = await open(CLASSROOM); const before = await page.evaluate(() => pg().items.length);
+  const { page, errs } = await open(`restore(STORE.fresh('blank')); app.page = 0; setPreview(false); renderAll(); commit(); addProp('table');`); const before = await page.evaluate(() => pg().items.length); // (a page with no scenery yet, and one thing on it)
   for (const id of ['scenery-ground', 'scenery-sky', 'scenery-wall', 'scenery-hills']) await clickTile(page, id); // deliberately in a "wrong" order
   const r = await page.evaluate(() => ({ kinds: pg().items.map((i) => i.kind || i.cast), items: pg().items.filter((i) => /^scenery-/.test(i.kind || '')).map((i) => ({ kind: i.kind, x: i.x, y: i.y, w: i.params.width, h: i.params.height })) }));
   assert.equal(r.kinds.length, before + 4); assert.deepEqual(r.kinds.slice(0, 4), ['scenery-sky', 'scenery-wall', 'scenery-hills', 'scenery-ground'], 'sky, wall, hills, ground are the four furthest back, in that order'); assert.ok(!r.kinds.slice(4).some((k) => /^scenery-/.test(k)), 'everything else is in front of them');

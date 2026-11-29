@@ -40,7 +40,7 @@
 
   CP.register({ api: 1, version: '1.0.0', pack: PACK, items: [
     { type: 'prop', id: 'airportwindow', name: 'Big window (terminal glass)', cat: CAT,
-      colors: { frame: '#607d8b', glass: '#b3e5fc' },
+      colors: { frame: '#35b68b', glass: '#76facc' },
       params: [
         { key: 'width', label: 'Width', type: 'range', min: 300, max: 1200, step: 20, def: 900 },
         { key: 'height', label: 'Height', type: 'range', min: 200, max: 700, step: 10, def: 440 },
@@ -59,7 +59,7 @@
       } },
 
     { type: 'prop', id: 'departures', name: 'Departures board', cat: CAT,
-      colors: { frame: '#37474f', screen: '#263238', text: '#fff59d', ok: '#66bb6a', late: '#ef5350' },
+      colors: { frame: '#2e9e79', screen: '#2e9e79', text: '#ffac70', ok: '#4db6ac', late: '#ff7043' },
       params: [
         { key: 'rows', label: 'Flights', type: 'range', min: 2, max: 8, step: 1, def: 5 },
         { key: 'hang', label: 'Hanging from the ceiling', type: 'toggle', def: true },
@@ -107,7 +107,7 @@
       } },
 
     { type: 'prop', id: 'airportseats', name: 'Waiting seats (row)', cat: CAT,
-      colors: { seat: '#1e88e5', frame: '#757575' },
+      colors: { seat: '#e56f1e', frame: '#5e738c' },
       params: [{ key: 'count', label: 'Seats', type: 'range', min: 1, max: 8, step: 1, def: 4 }, { key: 'bag', label: 'Bag left on a seat', type: 'toggle', def: false }],
       draw(p, P) {
         const n = +P.count || 4, gap = 72, W = (n - 1) * gap; const fr = { stroke: 'frame', w: 4 };
@@ -119,7 +119,7 @@
       } },
 
     { type: 'prop', id: 'suitcase', name: 'Suitcase / bag', cat: CAT,
-      colors: { case: '#e53935', trim: '#424242' },
+      colors: { case: '#7835e5', trim: '#35414f' },
       params: [
         { key: 'style', label: 'Bag', type: 'select', def: 'wheels', options: { wheels: 'Wheelie case', hard: 'Hard case', soft: 'Soft case (carry handle)', duffel: 'Holdall / duffel bag' } },
         { key: 'size', label: 'Size', type: 'select', def: 'medium', options: { small: 'Small (cabin bag)', medium: 'Medium', large: 'Large' } },

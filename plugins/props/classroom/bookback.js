@@ -4,7 +4,7 @@
 CP.register({
   api: 1, version: '1.0.0',
   type: 'prop', id: 'bookback', name: 'Open book (back view)', pack: 'Classroom props', cat: 'Learning',
-  colors: { cover: '#2f6fd6', spine: '#1d4fa3', pages: '#b0aca4' },
+  colors: { cover: '#d6802f', spine: '#ad641f', pages: '#99a9bb' },
   params: [{ key: 'title', label: 'Title lines on cover', type: 'toggle', def: true }],
   slots: [{ key: 'art', label: 'Cover picture', kind: 'picture', def: 'none', box: [12, -14, 40, 34] }],
   draw(p, P, it, x) {

@@ -24,7 +24,7 @@ async function open(setup = `app.P = STORE.fresh('blank'); renderAll();`, ctx = 
   return { page, errs, context };
 }
 const CLASSROOM = `restore(STORE.fresh('project:sample-classroom')); app.page = 0; setPreview(false); renderAll(); commit();`;
-const TEACHER = `select([pg().items.find((i) => i.cast === 'teacher').id]);`;
+const TEACHER = `select([pg().items.find((i) => i.cast === 'reyes').id]);`;
 
 // The states to look at. Each is [name, js to get there]. (Add new panels and overlays here as they appear.)
 const STATES = [
@@ -34,7 +34,7 @@ const STATES = [
   ['shape selected, Details open', `addItem(SHP.make('box', 500, 300, { fill: 'colour', text: 'Words' })); showDetails();`],
   ['line selected, Details open', `addItem(SHP.make('arrow', 500, 300)); showDetails();`],
   ['several selected, Details open', `select(pg().items.slice(0, 3).map((i) => i.id)); showDetails();`],
-  ['designer', `${TEACHER} openDesigner('teacher');`],
+  ['designer', `${TEACHER} openDesigner('reyes');`],
   ['shapes tab', `select([]); setTab('tab-shapes'); showFlyout();`],
   ['text tab', `select([]); setTab('tab-text'); showFlyout();`],
   ['layers tab', `select([]); setTab('tab-layers'); showFlyout();`],

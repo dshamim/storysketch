@@ -1,0 +1,13 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "id": "ines",
+  "name": "Ines",
+  "color": "#43a047",
+  "hair": "curly",
+  "hairColor": "#bf360c",
+  "accessories": {
+    "apron": {}
+  },
+  "order": 12
+}

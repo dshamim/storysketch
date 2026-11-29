@@ -1,0 +1,16 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "id": "finn",
+  "name": "Finn",
+  "color": "#00897b",
+  "body": "stripes",
+  "hair": "spiky",
+  "hairColor": "#bf360c",
+  "accessories": {
+    "glasses": {
+      "color": "#37474f"
+    }
+  },
+  "order": 6
+}

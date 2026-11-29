@@ -1,0 +1,11 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "id": "eli",
+  "name": "Eli",
+  "color": "#5c6bc0",
+  "body": "stripes",
+  "hair": "afro",
+  "hairColor": "#212121",
+  "order": 8
+}

@@ -1,10 +1,11 @@
 {
   "api": 1,
   "version": "1.0.0",
-  "id": "numeracy",
-  "name": "Numeracy",
-  "color": "#2e7d32",
+  "id": "theo",
+  "name": "Theo",
+  "color": "#00acc1",
   "body": "tshirt",
   "hair": "spiky",
+  "hairColor": "#6d4c41",
   "order": 11
 }

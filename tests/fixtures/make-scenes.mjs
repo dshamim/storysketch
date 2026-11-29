@@ -13,15 +13,17 @@ shapes.poly([[20, 160], [120, 160], [120, 220], [20, 220]], { stroke: '#555555',
 shapes.poly([[40, 170], [100, 170], [100, 210], [40, 210]], { stroke: '#8e24aa', w: 3, hole: [[55, 180], [85, 180], [85, 200], [55, 200]], fill: '#8e24aa', op: 0.5 });
 shapes.line([[0, 250], [200, 250]], { stroke: '#000000', w: 3 }); // lone horizontal line (filter-region edge case)
 const scenes = { shapes: { seed: 'shapes', prims: shapes.o } };
-const chars = CP.characters.slice(0, 3);
+// the characters and prop colours are frozen in the fixtures, so restyling the built-in defaults never churns these goldens
+const chars = JSON.parse(fs.readFileSync(path.join(here, 'golden-cast.json'), 'utf8')).filter((c) => ['ahmed', 'arts', 'ava'].includes(c.id));
 chars.forEach((c, i) => {
-  const cast = get('STORE.normalizeCast')(JSON.parse(JSON.stringify(c)));
+  const cast = c;
   const pr = CP.posesFor('biped').find((p) => p.id === 'wave') || CP.posesFor('biped')[0];
   const inst = { pose: FIG.fromPreset(cast, pr), expr: 'happy', look: 0, detach: {} };
   scenes[`figure-${c.id}`] = { seed: `fig-${c.id}`, prims: FIG.prims(cast, inst, 'main') };
 });
+const PROP_COLOURS = { table: { line: '#6f6f6f' }, drum: { line: '#5a5a5a', shell: '#9aa0a6', lace: '#5a5a5a' }, bookopen: { cover: '#2f6fd6', text: '#9a9a9a' } };
 for (const id of ['table', 'drum', 'bookopen']) {
-  const item = { id: 'it-' + id, kind: id };
+  const item = { id: 'it-' + id, kind: id, colors: PROP_COLOURS[id] };
   scenes[`prop-${id}`] = { seed: item.id, prims: get('propPrims')(item) };
 }
 fs.writeFileSync(path.join(here, 'scenes.json'), JSON.stringify(scenes));

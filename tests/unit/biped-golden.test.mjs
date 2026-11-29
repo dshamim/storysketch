@@ -3,15 +3,16 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import { createApp, ROOT } from '../helpers/sandbox.mjs';
 const { CP, FIG, STORE } = await createApp();
+const GOLDEN_CAST = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/golden-cast.json'), 'utf8')); // frozen: restyling the built-in characters must not change these goldens
 const golden = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/biped-golden.json'), 'utf8'));
 const sha = (v) => crypto.createHash('sha1').update(JSON.stringify(v)).digest('hex').slice(0, 16);
 const r = (v) => JSON.parse(JSON.stringify(v), (k, x) => (typeof x === 'number' ? Math.round(x * 1e6) / 1e6 : x));
-const cast = STORE.starterCast()[0];
+const cast = GOLDEN_CAST[0];
 const base = () => FIG.fromPreset(cast, CP.posesFor('biped').find((p) => p.id === 'wave'));
 
 test('drawing: every starter character × every preset pose is unchanged', () => {
   const bad = [];
-  for (const c of STORE.starterCast()) for (const pr of CP.posesFor('biped')) {
+  for (const c of GOLDEN_CAST) for (const pr of CP.posesFor('biped')) {
     const pose = FIG.fromPreset(c, pr);
     if (sha(FIG.prims(c, { pose, expr: pr.expr || 'happy', look: 0, detach: {} }, 'main')) !== golden.prims[`${c.id}/${pr.id}`]) bad.push(`${c.id}/${pr.id}`);
     if (sha(FIG.prims(c, { pose, expr: 'happy', look: 0, detach: { armL: true, legR: true } }, 'limbs')) !== golden.prims[`${c.id}/${pr.id}/limbs`]) bad.push(`${c.id}/${pr.id}/limbs`);

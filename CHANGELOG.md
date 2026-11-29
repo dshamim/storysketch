@@ -5,7 +5,7 @@ Versioning: `MAJOR.MINOR.PATCH` in `src/core/version.js`.
 - The project file has its own `schema` number; when it changes, a migration is added in `src/core/store.js`, so old saved projects still open.
 - Each release is a git tag (`v0.1.0`, …). To get an old version back: `git checkout v0.1.0 -- .`.
 
-## Unreleased — a fresh default look
+## 0.23.0 — 2026-11-29 — a fresh default look
 - **New default colours and accessories for the built-in characters**, and new names for them (Kai, Rosa, Ravi, Ms Reyes, Tess, Finn, Nia, Eli, Hana, June, Theo, Ines and the example, Priya): hair colours, some hats, scarves, glasses and an apron. The wheelchair user (Ravi) is unchanged apart from colour. The sample projects use them, so they look different too.
 - **New default colours for 51 props** (classroom, arts, furniture, decoration and airport sets): wood, metal and paper tones, book covers, paint pots, curtains, the sun and more. Plants stay green.
 - **Saved projects are not affected.** A project stores its own copy of every character and the colours of every prop on the page, so existing files draw exactly as before.

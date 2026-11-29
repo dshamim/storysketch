@@ -5,7 +5,7 @@
   const PAGE = { words: 'Words', picture: 'A picture', both: 'Picture + words', blank: 'Blank' };
   CP.register({ api: 1, version: '1.0.0', pack: 'Classroom props', items: [
     { type: 'prop', id: 'bookflat', name: 'Open book (lying flat)', cat: 'Learning',
-      colors: { cover: '#2f6fd6', pages: '#9e9e9e', text: '#9a9a9a', ribbon: '#e53935' },
+      colors: { cover: '#d6802f', pages: '#8b9db1', text: '#8699ae', ribbon: '#7835e5' },
       params: [
         { key: 'width', label: 'Size', type: 'range', min: 100, max: 640, step: 10, def: 240 },
         { key: 'view', label: 'Seen from (low ↔ high)', type: 'range', min: 0.2, max: 0.9, step: 0.05, def: 0.5 },

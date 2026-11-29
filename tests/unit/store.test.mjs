@@ -79,9 +79,9 @@ test('samples: cast entries can be plugin characters or templates with overrides
 test('`floor` puts a figure\'s lowest point on the line, whatever the pose or size', () => {
   const { FIG, RENDER, CP } = app;
   for (const [pose, s] of [['stand', 1], ['sitread', 1], ['jump', 0.7], ['walk', 1.4]]) {
-    CP.projects.push({ id: 'tmp', name: 'tmp', pages: [{ name: 'p', items: [{ type: 'figure', cast: 'lily', x: 100, floor: 600, s, pose }] }] });
+    CP.projects.push({ id: 'tmp', name: 'tmp', pages: [{ name: 'p', items: [{ type: 'figure', cast: 'rosa', x: 100, floor: 600, s, pose }] }] });
     const p = STORE.fresh('project:tmp'); CP.projects.pop();
-    const it = p.pages[0].items[0]; const c = p.cast.find((x) => x.id === 'lily');
+    const it = p.pages[0].items[0]; const c = p.cast.find((x) => x.id === 'rosa');
     const b = RENDER.primsBBox(FIG.prims(c, it, 'main')); const bottom = it.y + (b.y1 - 2) * it.s;
     assert.ok(Math.abs(bottom - 600) <= 1.5, `${pose} x${s}: bottom at ${bottom}`);
   }

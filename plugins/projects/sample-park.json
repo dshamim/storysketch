@@ -8,12 +8,12 @@
   "style": "crayon"
  },
  "cast": [
-  "teacher",
-  "lily",
-  "leo",
-  "sam",
-  "mia",
-  "ahmed"
+  "reyes",
+  "rosa",
+  "finn",
+  "ravi",
+  "tess",
+  "kai"
  ],
  "pages": [
   {
@@ -85,21 +85,21 @@
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 600,
      "floor": 725,
      "pose": "wave"
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 690,
      "floor": 735,
      "pose": "stand"
     },
     {
      "type": "figure",
-     "cast": "mia",
+     "cast": "tess",
      "x": 780,
      "floor": 740,
      "pose": "walk"
@@ -155,21 +155,21 @@
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 360,
      "floor": 730,
      "pose": "cheer"
     },
     {
      "type": "figure",
-     "cast": "sam",
+     "cast": "ravi",
      "x": 700,
      "floor": 740,
      "pose": "stand"
     },
     {
      "type": "figure",
-     "cast": "mia",
+     "cast": "tess",
      "x": 460,
      "floor": 735,
      "pose": "jump"
@@ -228,14 +228,14 @@
     },
     {
      "type": "figure",
-     "cast": "ahmed",
+     "cast": "kai",
      "x": 380,
      "floor": 735,
      "pose": "point"
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 720,
      "floor": 745,
      "pose": "stand"
@@ -302,14 +302,14 @@
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 170,
      "floor": 690,
      "pose": "sit"
     },
     {
      "type": "figure",
-     "cast": "ahmed",
+     "cast": "kai",
      "x": 610,
      "floor": 738,
      "pose": "point"
@@ -371,21 +371,21 @@
     },
     {
      "type": "figure",
-     "cast": "mia",
+     "cast": "tess",
      "x": 430,
      "floor": 742,
      "pose": "cheer"
     },
     {
      "type": "figure",
-     "cast": "sam",
+     "cast": "ravi",
      "x": 610,
      "floor": 744,
      "pose": "stand"
     },
     {
      "type": "figure",
-     "cast": "teacher",
+     "cast": "reyes",
      "x": 700,
      "floor": 720,
      "pose": "wave",
@@ -460,14 +460,14 @@
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 450,
      "floor": 735,
      "pose": "walk"
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 500,
      "floor": 738,
      "pose": "walk"

@@ -1,0 +1,15 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "id": "rosa",
+  "name": "Rosa",
+  "color": "#8e24aa",
+  "hair": "ponytail",
+  "hairColor": "#5d4037",
+  "accessories": {
+    "scarf": {
+      "color": "#fbc02d"
+    }
+  },
+  "order": 2
+}

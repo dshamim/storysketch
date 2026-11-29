@@ -115,7 +115,7 @@
 
   CP.register({ api: 1, version: '1.0.0', pack: 'Classroom props', items: [
     { type: 'prop', id: 'artstable', name: 'Arts & crafts table', cat: 'Arts',
-      colors: { line: '#6f6f6f', top: '#ffffff', cover: '#4fc3f7', ink: '#1e88e5' },
+      colors: { line: '#596e85', top: '#ffffff', cover: '#4ff7bd', ink: '#e56f1e' },
       params: [
         { key: 'width', label: 'Width', type: 'range', min: 220, max: 700, step: 10, def: 440 },
         { key: 'height', label: 'Height', type: 'select', def: 'low', options: { low: 'Low (children\'s table)', tall: 'Tall (grown-up table)' } },
@@ -290,7 +290,7 @@
       draw(p, P, it) { brushJar(p, 0, 0, +P.size || 1.4, U.rng(U.hash(it.id)), +P.brushes || 3, P.water || 'murky'); } },
 
     { type: 'prop', id: 'glue', name: 'Glue + glitter', cat: 'Arts',
-      colors: { glue: '#7e57c2', glitter: '#ec407a' },
+      colors: { glue: '#4ecb4f', glitter: '#40ecec' },
       params: [
         { key: 'what', label: 'What', type: 'select', def: 'all', options: { stick: 'Glue stick', bottle: 'Glue bottle', glitter: 'Glitter shaker', all: 'All three' } },
         { key: 'spill', label: 'Glitter spilt', type: 'toggle', def: true, when: { what: ['glitter', 'all'] } },
@@ -333,7 +333,7 @@
       } },
 
     { type: 'prop', id: 'artline', name: 'Artwork pegged on a line', cat: 'Arts',
-      colors: { line: '#8d6e63', peg: '#fbc02d' },
+      colors: { line: '#b6a68c', peg: '#fb702d' },
       params: [
         { key: 'width', label: 'Length', type: 'range', min: 240, max: 960, step: 10, def: 600 },
         { key: 'count', label: 'How many pictures', type: 'range', min: 1, max: 6, step: 1, def: 4 },

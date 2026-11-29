@@ -4,7 +4,7 @@
 (() => {
   CP.register({ api: 1, version: '1.0.0', pack: 'Classroom props', items: [
     { type: 'prop', id: 'drawtool', name: 'Crayon / pencil (to hold)', cat: 'Arts',
-      colors: { colour: '#e53935' },
+      colors: { colour: '#7835e5' },
       params: [
         { key: 'kind', label: 'What', type: 'select', def: 'crayon', options: { crayon: 'Crayon', pencil: 'Pencil (grey lead)', colpencil: 'Coloured pencil', felt: 'Felt-tip pen', board: 'Whiteboard marker', chalk: 'Chalk', brush: 'Paintbrush (thin)' } },
         { key: 'length', label: 'Length', type: 'range', min: 20, max: 200, step: 2, def: 56 },

@@ -47,7 +47,7 @@ async function firstRunTask(viewport) {
   assert.equal(await page.locator('#start').isVisible(), true); await tap(page, '#start-cards [data-start="project:sample-classroom"]');
   assert.equal(await page.locator('#start').isVisible(), false, 'the sample opened'); const n0 = (await items(page)).length; assert.ok(n0 > 3);
   // 2. add a character, then pose it by dragging a hand
-  await showTab(page, 'cast'); await tap(page, '#cast-grid [data-add-cast="ahmed"]');
+  await showTab(page, 'cast'); await tap(page, '#cast-grid [data-add-cast="kai"]');
   const mine = () => page.evaluate(() => { const id = app.sel[0]; const it = itemById(id); return it && it.type === 'figure' ? JSON.stringify(it.pose) : null; });
   assert.ok(await mine(), 'the new character is selected'); const pose0 = await mine();
   await dragHandle(page, cdp, '#overlay [data-h^="ik:"]', 50, -60); assert.notEqual(await mine(), pose0, 'dragging a hand with a finger poses it');
@@ -100,7 +100,7 @@ test('touch sizes: every control in the top bar, ribbon, rail, panels and mini b
   const { page, cdp, context, errs } = await openTouch(); await page.evaluate(() => { restore(STORE.fresh('project:sample-classroom')); app.page = 0; renderAll(); });
   const bad = [];
   for (const scope of ['#topbar', '#rail', '#left', '#filmbar']) bad.push(...await SMALL(page, scope));
-  await tap(page, '#cast-grid [data-add-cast="ahmed"]'); await page.waitForTimeout(100); await tap(page, '#details-toggle');
+  await tap(page, '#cast-grid [data-add-cast="kai"]'); await page.waitForTimeout(100); await tap(page, '#details-toggle');
   for (const scope of ['#ribbon', '#minibar', '#right']) bad.push(...await SMALL(page, scope));
   await tap(page, '#ribbon-sel [data-act="design"]'); bad.push(...await SMALL(page, '#right'));        // the designer panel
   await tap(page, '#d-close'); await showTab(page, 'shapes'); await tap(page, '[data-shape-add="box"]'); await page.waitForTimeout(100); bad.push(...await SMALL(page, '#right'), ...await SMALL(page, '#ribbon'));
@@ -205,7 +205,7 @@ test('the hand tool pans with one finger; V (select) puts it away; Select severa
   await page.evaluate(() => setTool('hand')); const v0 = await view(page); await dragTouch(cdp, [500, 400], [400, 340]); await page.waitForTimeout(100);
   const v1 = await view(page); assert.ok(v1.cx > v0.cx + 10 && v1.cy > v0.cy + 5, 'the page moved with the finger'); await same(page, before); assert.equal(await page.evaluate(() => app.tool), 'hand');
   await page.keyboard.press('v'); assert.equal(await page.evaluate(() => app.tool), null, 'V selects again');
-  await page.evaluate(() => { zoomTo(1); select([]); app.addMode = true; }); const [x, y, id] = await tableSpot(page); const lily = await page.evaluate(() => { const it = pg().items.find((i) => i.cast === 'teacher'); const b = document.querySelector(`#items [data-id="${it.id}"]`).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2 - 60, it.id]; }); // (the teacher: a stick figure is thin, so on her body)
+  await page.evaluate(() => { zoomTo(1); select([]); app.addMode = true; }); const [x, y, id] = await tableSpot(page); const lily = await page.evaluate(() => { const it = pg().items.find((i) => i.cast === 'reyes'); const b = document.querySelector(`#items [data-id="${it.id}"]`).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2 - 60, it.id]; }); // (the teacher: a stick figure is thin, so on her body)
   await tapAt(page, x, y); await tapAt(page, lily[0], lily[1]); assert.ok((await page.evaluate(() => app.sel)).includes(id) && (await page.evaluate(() => app.sel.length)) >= 2, 'two taps = two things selected');
   assert.deepEqual(errs, []); await context.close();
 });
@@ -232,7 +232,7 @@ test('a tablet held upright: tab bar at the bottom, the library and Details are 
   const st = await rect(page, '#stage-wrap'); assert.ok(st.b <= sh.y + 1, 'the page area ends where the sheet starts'); assert.ok(st.h > 300, 'and is still big enough to work in');
   assert.equal(await page.evaluate(() => document.querySelector('#workspace').classList.contains('sheet-open')), true);
   // Details opens as a sheet too, and takes the library's place
-  await tap(page, '#cast-grid [data-add-cast="ahmed"]'); await page.waitForTimeout(100); await tap(page, '#details-toggle');
+  await tap(page, '#cast-grid [data-add-cast="kai"]'); await page.waitForTimeout(100); await tap(page, '#details-toggle');
   assert.equal(await page.evaluate(() => [document.querySelector('#left').hidden, document.querySelector('#right').hidden]).then((a) => a.join()), 'true,false', 'only one sheet is open'); const dt = await rect(page, '#right'); assert.ok(dt.w === 820 && Math.abs(dt.b - (vh - tab.h)) < 2);
   // closing it gives the whole page back
   await tap(page, '#details-close'); assert.equal(await page.evaluate(() => document.querySelector('#workspace').classList.contains('sheet-open')), false); assert.ok((await rect(page, '#stage-wrap')).h > st.h + 200, 'the page area grows back');
@@ -244,7 +244,7 @@ test('a tablet held upright: tab bar at the bottom, the library and Details are 
 });
 
 test('the designer works as a bottom sheet: its preview stays on top while the form scrolls, Done closes the sheet', { skip }, async () => {
-  const { page, context, errs } = await openTouch(PORTRAIT); await page.evaluate(CLASSROOM); await page.evaluate(() => select([pg().items.find((i) => i.cast === 'teacher').id]));
+  const { page, context, errs } = await openTouch(PORTRAIT); await page.evaluate(CLASSROOM); await page.evaluate(() => select([pg().items.find((i) => i.cast === 'reyes').id]));
   await tap(page, '#ribbon-sel [data-act="design"]'); assert.equal(await page.locator('#designer').isVisible(), true); const sh = await rect(page, '#right'); assert.ok(sh.w === 820 && sh.h > 300);
   const pv0 = await rect(page, '#d-preview'); await page.evaluate(() => { document.querySelector('#right').scrollTop = 400; }); await page.waitForTimeout(100); const pv1 = await rect(page, '#d-preview');
   assert.ok(pv1.y >= sh.y - 1 && pv1.b <= sh.b && pv1.h > 100, 'the preview stays in view (pinned at the top of the sheet) while the form scrolls: ' + pv0.y + ' -> ' + pv1.y);
@@ -253,7 +253,7 @@ test('the designer works as a bottom sheet: its preview stays on top while the f
 });
 
 test('a tablet at 1024 px: the library starts folded away, Details slides over the page without squeezing it; and it all fits', { skip }, async () => {
-  const { page, context, errs } = await openTouch({ viewport: { width: 1024, height: 768 }, hasTouch: true }); await page.evaluate(CLASSROOM); await page.evaluate(() => select([pg().items.find((i) => i.cast === 'teacher').id]));
+  const { page, context, errs } = await openTouch({ viewport: { width: 1024, height: 768 }, hasTouch: true }); await page.evaluate(CLASSROOM); await page.evaluate(() => select([pg().items.find((i) => i.cast === 'reyes').id]));
   assert.equal(await page.evaluate(() => document.querySelector('#left').hidden), true, 'folded away at first'); const w0 = (await rect(page, '#center')).w;
   await tap(page, '#details-toggle'); const dt = await rect(page, '#right'); assert.ok(dt.x > 600 && dt.r >= 1023, 'Details is on the right'); assert.equal((await rect(page, '#center')).w, w0, 'and does not squeeze the page');
   await tap(page, '#details-close'); await tap(page, '#rail-cast'); const lf = await rect(page, '#left'); assert.ok(lf.w >= 250 && lf.w <= 270, 'a narrower library: ' + lf.w); assert.equal(await noSideways(page), true);
@@ -280,7 +280,7 @@ test('the tool bar (touch only): Select, Hand, Text, Shapes, Several do what the
   await tap(page, '#toolbar [data-tool="text"]'); assert.equal(await pressed(), 'text'); assert.equal(await page.evaluate(() => app.tool), 'text'); await tap(page, '#toolbar [data-tool="text"]'); assert.equal(await page.evaluate(() => app.tool), null, 'tap again to put it away');
   await page.evaluate(() => zoomTo(1)); await tap(page, '#toolbar [data-tool="shapes"]'); assert.equal(await page.evaluate(() => app.tab), 'tab-shapes'); assert.equal(await page.locator('#tab-shapes').isVisible(), true); assert.equal(await pressed(), 'shapes'); await tap(page, '#toolbar [data-tool="shapes"]'); assert.equal(await page.evaluate(() => document.querySelector('#left').hidden), true, 'tap again folds it');
   await tap(page, '#toolbar [data-tool="several"]'); assert.equal(await pressed(), 'several'); const [x, y, id] = await tableSpot(page); await tapAt(page, x, y);
-  const t = await page.evaluate(() => { const it = pg().items.find((i) => i.cast === 'teacher'); const b = document.querySelector(`#items [data-id="${it.id}"]`).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2 - 60]; }); await tapAt(page, t[0], t[1]);
+  const t = await page.evaluate(() => { const it = pg().items.find((i) => i.cast === 'reyes'); const b = document.querySelector(`#items [data-id="${it.id}"]`).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2 - 60]; }); await tapAt(page, t[0], t[1]);
   assert.ok((await page.evaluate(() => app.sel.length)) >= 2, 'taps add to the selection'); await tap(page, '#toolbar [data-tool="select"]'); assert.equal(await page.evaluate(() => app.addMode), false, 'Select turns it off');
   assert.deepEqual(errs, []); await context.close();
 });
@@ -289,7 +289,7 @@ test('touch sizes in portrait: the tab bar, tool bar and every open sheet have 4
   const { page, context, errs } = await openTouch(PORTRAIT); await page.evaluate(CLASSROOM); const bad = [];
   for (const scope of ['#topbar', '.railwrap', '#toolbar', '#filmbar']) bad.push(...await SMALL(page, scope));
   for (const tab of ['cast', 'props', 'shapes', 'text', 'layers', 'addons']) { await showTab(page, tab); await page.waitForTimeout(80); bad.push(...await SMALL(page, '#left')); }
-  await tap(page, '#cast-grid [data-add-cast="ahmed"]').catch(() => {}); await showTab(page, 'cast'); await tap(page, '#cast-grid [data-add-cast="ahmed"]'); await page.waitForTimeout(100); bad.push(...await SMALL(page, '#ribbon'), ...await SMALL(page, '#minibar'));
+  await tap(page, '#cast-grid [data-add-cast="kai"]').catch(() => {}); await showTab(page, 'cast'); await tap(page, '#cast-grid [data-add-cast="kai"]'); await page.waitForTimeout(100); bad.push(...await SMALL(page, '#ribbon'), ...await SMALL(page, '#minibar'));
   await tap(page, '#details-toggle'); bad.push(...await SMALL(page, '#right'));
   assert.deepEqual([...new Set(bad)], [], 'controls smaller than 44 px');
   await page.evaluate(() => toast('A hint that must not catch taps')); const tb = await rect(page, '.ui-toast'); const ba = await rect(page, '.railwrap'); assert.ok(tb.b < ba.y, 'the toast is above the tab bar'); assert.equal(await page.evaluate(([x, y]) => getComputedStyle(document.elementFromPoint(x, y) || document.body).pointerEvents !== 'none' || !document.elementFromPoint(x, y).closest('.ui-toast'), [tb.x + tb.w / 2, tb.y + tb.h / 2]), true, 'taps go through it');
@@ -354,7 +354,7 @@ test('a finger the page lost track of (lifted over the ribbon during a pinch) do
 });
 
 test('close pose handles: the one nearest the fingertip is the one that moves (halos overlap on a small figure)', { skip }, async () => {
-  const { page, cdp, context, errs } = await openTouch(); await page.evaluate(CLASSROOM); await page.evaluate(() => { const f = pg().items.find((i) => i.cast === 'teacher'); f.s = 0.6; select([f.id]); renderAll(); }); await page.waitForTimeout(100);
+  const { page, cdp, context, errs } = await openTouch(); await page.evaluate(CLASSROOM); await page.evaluate(() => { const f = pg().items.find((i) => i.cast === 'reyes'); f.s = 0.6; select([f.id]); renderAll(); }); await page.waitForTimeout(100);
   const hs = await page.evaluate(() => [...document.querySelectorAll('#overlay [data-h]:not([data-halo])')].filter((e) => !['scale', 'rot'].includes(e.dataset.h)).map((e) => { const r = e.getBoundingClientRect(); return [e.dataset.h, r.x + r.width / 2, r.y + r.height / 2]; }));
   let pairs = 0; // every pair of handles whose halos overlap: touch 9 px off one of them, towards the other, and the first must be the one pressed
   for (const [ka, xa, ya] of hs) for (const [kb, xb, yb] of hs) { if (ka === kb) continue; const d = Math.hypot(xb - xa, yb - ya); if (d >= 40 || d < 20) continue; pairs++; // (20 px apart or more, so a point 9 px from one is really nearer to it than to the other)
@@ -379,7 +379,7 @@ test('touch sizes in the menus and popovers: File menu, More menu, pose picker, 
   const [x, y] = await tableSpot(page); await tapAt(page, x, y); await tap(page, '#minibar [data-mb="more"]'); bad.push(...await SMALL(page, '#menu-more')); await page.keyboard.press('Escape');
   await tap(page, '#ribbon-sel [data-rb="menu-position"]'); bad.push(...await SMALL(page, '#menu-position')); await page.keyboard.press('Escape');
   await tap(page, '#page-menu-btn'); bad.push(...await SMALL(page, '#menu-page')); await page.keyboard.press('Escape');
-  await page.evaluate(() => select([pg().items.find((i) => i.cast === 'teacher').id])); await tap(page, '#ribbon-sel [data-rb="pose"]'); bad.push(...await SMALL(page, '#pop-pose'));
+  await page.evaluate(() => select([pg().items.find((i) => i.cast === 'reyes').id])); await tap(page, '#ribbon-sel [data-rb="pose"]'); bad.push(...await SMALL(page, '#pop-pose'));
   assert.deepEqual([...new Set(bad)], [], 'controls smaller than 44 px in menus and popovers'); assert.deepEqual(errs, []); await context.close();
 });
 

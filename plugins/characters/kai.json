@@ -1,0 +1,11 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "id": "kai",
+  "name": "Kai",
+  "color": "#ff7043",
+  "body": "overalls",
+  "hair": "cap",
+  "hairColor": "#1565c0",
+  "order": 1
+}

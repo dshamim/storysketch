@@ -134,7 +134,7 @@
   CP.register({
     api: 1, version: '1.0.0',
     type: 'prop', id: 'shelves', name: 'Shelves & cupboards', pack: 'Classroom props', cat: 'Furniture',
-    colors: { frame: '#8d6e4f', box: '#b08454' },
+    colors: { frame: '#634032', box: '#864f37' },
     params: [
       { key: 'style', label: 'Style', type: 'select', def: 'bookcase', options: { bookcase: 'Bookcase', tall: 'Tall bookcase', low: 'Low shelf', cupboard: 'Cupboard (shelves + doors)', cubby: 'Cube storage', wall: 'Wall shelves' } },
       { key: 'fill', label: "What's on the shelves", type: 'select', def: 'books', options: { books: 'Full of books', few: 'A few books (emptier)', mixed: 'Books and boxes', boxes: 'Boxes of books', empty: 'Empty' } },

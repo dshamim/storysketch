@@ -100,7 +100,7 @@
 
   CP.register({ api: 1, version: '1.0.0', pack: PACK, items: [
     { type: 'prop', id: 'aircraft', name: 'Aircraft', cat: CAT,
-      colors: { line: '#546e7a', body: '#90a4ae', livery: '#1e88e5', tail: '#e53935', window: '#bbdefb', stairs: '#757575' },
+      colors: { line: '#2ea079', body: '#6ad4b1', livery: '#e56f1e', tail: '#7835e5', window: '#78f7d4', stairs: '#5e738c' },
       params: [
         { key: 'style', label: 'Aircraft', type: 'select', def: 'jet', options: { jet: 'Passenger jet', prop: 'Small propeller plane' } },
         { key: 'length', label: 'Size', type: 'range', min: 200, max: 1600, step: 20, def: 800 },
@@ -127,7 +127,7 @@
         if (P.lights !== false) for (let x = -W / 2 + 20; x < W / 2; x += 70) { p.circ(x, -3, 4, { stroke: 'lights', w: 2, fill: 'lights' }); p.circ(x * (1 - D * 0.3 / W * 2) , -D + 3, 3, { stroke: 'lights', w: 2, fill: 'lights' }); }
       } },
     { type: 'prop', id: 'windsock', name: 'Windsock', cat: CAT,
-      colors: { line: '#616161', sock: '#fb8c00' },
+      colors: { line: '#4e6074', sock: '#fbe500' },
       params: [{ key: 'wind', label: 'Wind', type: 'select', def: 'breeze', options: { calm: 'Calm (hangs down)', breeze: 'Breezy', strong: 'Strong' } }],
       draw(p, P) {
         p.line([[0, 0], [0, -200]], { stroke: 'line', w: 5 }); p.circ(0, -200, 4, { stroke: 'line', w: 2, fill: 'line' });

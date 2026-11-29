@@ -3,7 +3,7 @@
 CP.register({
   api: 1, version: '1.0.0',
   type: 'prop', id: 'puppet', name: 'Hand puppet', pack: 'Classroom props', cat: 'Arts',
-  colors: { body: '#e53935', head: '#f4c27a', accent: '#6d4c41' },
+  colors: { body: '#7835e5', head: '#e6b08a', accent: '#a68a59' },
   params: [
     { key: 'style', label: 'Puppet', type: 'select', def: 'kid', options: { kid: 'Person', dog: 'Dog', frog: 'Frog', monster: 'Monster' } },
     { key: 'talk', label: 'Mouth open (talking)', type: 'toggle', def: false },

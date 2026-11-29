@@ -50,7 +50,7 @@ dialog::backdrop { background: rgba(40,35,30,.35); }
 #page-list { display: flex; flex-direction: column; gap: 2px; }
 .accs { display: flex; flex-direction: column; gap: 3px; }
 .acc { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .acc > label { display: flex; gap: 5px; align-items: center; min-width: 150px; }
-.acc input[type=color] { width: 30px; height: 22px; } .warn { color: #b45309; background: #fff7e6; border: 1px solid #f5d79e; border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+.acc input[type=color] { width: 30px; height: 24px; } .warn { color: #b45309; background: #fff7e6; border: 1px solid #f5d79e; border-radius: 6px; padding: 6px 8px; font-size: 12px; }
 
 /* sticky left header with search */
 .nomatch { color: var(--muted); font-size: 12px; padding: 8px 2px; }

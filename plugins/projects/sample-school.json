@@ -8,12 +8,12 @@
   "style": "crayon"
  },
  "cast": [
-  "teacher",
-  "lily",
-  "leo",
-  "sam",
-  "mia",
-  "ahmed"
+  "reyes",
+  "rosa",
+  "finn",
+  "ravi",
+  "tess",
+  "kai"
  ],
  "pages": [
   {
@@ -77,21 +77,21 @@
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 170,
      "floor": 690,
      "pose": "wave"
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 235,
      "floor": 690,
      "pose": "stand"
     },
     {
      "type": "figure",
-     "cast": "teacher",
+     "cast": "reyes",
      "x": 300,
      "floor": 690,
      "pose": "stand"
@@ -146,28 +146,28 @@
     },
     {
      "type": "figure",
-     "cast": "teacher",
+     "cast": "reyes",
      "x": 300,
      "floor": 700,
      "pose": "wave"
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 600,
      "floor": 725,
      "pose": "cheer"
     },
     {
      "type": "figure",
-     "cast": "mia",
+     "cast": "tess",
      "x": 680,
      "floor": 730,
      "pose": "stand"
     },
     {
      "type": "figure",
-     "cast": "sam",
+     "cast": "ravi",
      "x": 760,
      "floor": 735,
      "pose": "stand"
@@ -228,14 +228,14 @@
     },
     {
      "type": "figure",
-     "cast": "ahmed",
+     "cast": "kai",
      "x": 440,
      "floor": 700,
      "pose": "stand"
     },
     {
      "type": "figure",
-     "cast": "mia",
+     "cast": "tess",
      "x": 680,
      "floor": 700,
      "pose": "stand",
@@ -303,14 +303,14 @@
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 270,
      "floor": 700,
      "pose": "sittable"
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 450,
      "floor": 700,
      "pose": "sittable",
@@ -340,7 +340,7 @@
     },
     {
      "type": "figure",
-     "cast": "teacher",
+     "cast": "reyes",
      "x": 810,
      "floor": 700,
      "pose": "stand"
@@ -405,21 +405,21 @@
     },
     {
      "type": "figure",
-     "cast": "leo",
+     "cast": "finn",
      "x": 330,
      "floor": 690,
      "pose": "run"
     },
     {
      "type": "figure",
-     "cast": "lily",
+     "cast": "rosa",
      "x": 540,
      "floor": 700,
      "pose": "run"
     },
     {
      "type": "figure",
-     "cast": "sam",
+     "cast": "ravi",
      "x": 660,
      "floor": 705,
      "pose": "cheer"

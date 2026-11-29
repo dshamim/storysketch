@@ -19,7 +19,7 @@ open `index.html` in Chrome or Edge and start. Your work is a plain JSON file yo
 
 ## What you can do
 - **Pose** people and animals by dragging handles (hands, feet, elbows, knees, head, tail…). Preset poses for each skeleton, mirror, bend flip.
-- **Characters** are defined once and reused everywhere: colour, hair, clothes, accessories, build. Change Lily once, she changes on every page.
+- **Characters** are defined once and reused everywhere: colour, hair, clothes, accessories, build. Change Rosa once, she changes on every page.
 - **Layer** things so a table hides a child's legs, or a child's hands sit on top of a drum. Group, lock, zoom, multi-select.
 - **Props**: about 100 — classroom, art room, airport, furniture, pictures children draw, a whiteboard that writes crayon handwriting.
 - **Styles**: draw clean while editing; export as crayon, marker, ink or chalk (same scene, same result every time). Chalk suggests a blackboard page.

@@ -100,7 +100,7 @@ const CP = (() => {
   }
   // ---- asset sources: where plugins come from ----
   // A source lists plugin files and can load them: { id, label, list() -> [{ path, text? }], script(path) -> Promise<boolean> }.
-  //   - `path` starts with a type folder ("hair/bob.js", "characters/mia.json") so the type is known without opening it.
+  //   - `path` starts with a type folder ("hair/bob.js", "characters/tess.json") so the type is known without opening it.
   //   - an entry with `text` is JSON data (characters, poses, templates…); one without is a script that calls CP.register().
   //   - `script(path)` runs that script and resolves true/false.
   // The built-in "local" source reads plugins/manifest.js. A hosted edition adds a source for gallery/account assets.

@@ -3,7 +3,7 @@
 CP.register({
   api: 1, version: '1.0.0',
   type: 'prop', id: 'pointer', name: "Teacher's pointer stick", pack: 'Classroom props', cat: 'Learning',
-  colors: { stick: '#8d6e4f', tip: '#c62828' },
+  colors: { stick: '#b9a074', tip: '#6228c6' },
   params: [
     { key: 'style', label: 'Style', type: 'select', def: 'wood', options: { wood: 'Wooden stick', metal: 'Telescopic (metal)', star: 'Star wand', hand: 'Pointing hand' } },
     { key: 'length', label: 'Length', type: 'range', min: 90, max: 340, step: 5, def: 190 },

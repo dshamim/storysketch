@@ -1,11 +1,12 @@
 {
   "api": 1,
   "version": "1.0.0",
-  "id": "sam",
-  "name": "Sam",
-  "color": "#e0402f",
+  "id": "ravi",
+  "name": "Ravi",
+  "color": "#1e88e5",
   "body": "tshirt",
   "hair": "curly",
+  "hairColor": "#212121",
   "defaultPose": "sit",
   "accessories": {
     "wheelchair": {}

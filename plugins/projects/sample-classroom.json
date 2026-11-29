@@ -2,32 +2,283 @@
  "api": 1,
  "version": "1.0.0",
  "id": "sample-classroom",
- "name": "Sample — Busy classroom (2 pages)",
- "description": "A classroom scene and an art corner. Shows posing, layering (a table in front of a child), props and the whiteboard. Crayon style.",
- "settings": {"style": "crayon"},
- "cast": ["reyes", "rosa", "ravi", "kai", "tess", "finn"],
+ "name": "Sample \u2014 Busy classroom (2 pages)",
+ "description": "A classroom with a door, window and number chart, and a clay and stamping corner. Shows a room built from the scenery pieces, desks drawn in front of children, and the Arts props. Crayon style.",
+ "settings": {
+  "style": "crayon"
+ },
+ "cast": [
+  "reyes",
+  "rosa",
+  "ravi",
+  "kai",
+  "tess",
+  "finn"
+ ],
  "pages": [
-  { "name": "Reading time", "notes": "A table drawn in front of Rosa hides her legs. Ms Reyes's hand is a detached layer so it sits on top of the pointer. Select anything and drag the dots to repose it.",
-    "items": [
-     {"type": "prop", "kind": "rug", "x": 500, "y": 699, "s": 1.83},
-     {"type": "prop", "kind": "whiteboard", "x": 793, "y": 260, "s": 1.2, "params": {"title": "Reading time", "chart": "alphabet"}},
-     {"type": "prop", "kind": "bookshelf", "x": 120, "y": 626, "s": 0.9},
-     {"type": "figure", "cast": "reyes", "x": 671, "floor": 662, "pose": "point", "flip": false, "s": 1.22},
-     {"type": "figure", "cast": "rosa", "x": 354, "floor": 638, "pose": "sitread", "s": 1.22},
-     {"type": "prop", "kind": "table", "x": 354, "y": 638, "params": {"width": 300}, "s": 1.22},
-     {"type": "prop", "kind": "bookopen", "x": 354, "y": 440, "s": 0.976},
-     {"type": "prop", "kind": "plant", "x": 900, "y": 650, "s": 1.22}
-    ] },
-  { "name": "Art corner", "notes": "Kai paints at the easel, Ravi (with his wheelchair) drums, Tess sings. Colours are per character; try the Page tab → Drawing style.",
-    "items": [
-     {"type": "prop", "kind": "curtain", "x": 500, "y": 650, "s": 1.242},
-     {"type": "prop", "kind": "sun", "x": 860, "y": 105, "s": 0.85},
-     {"type": "prop", "kind": "easel", "x": 230, "y": 650, "s": 1.188},
-     {"type": "figure", "cast": "kai", "x": 392, "floor": 650, "pose": "paint", "flip": true, "s": 1.08},
-     {"type": "figure", "cast": "ravi", "x": 630, "floor": 650, "pose": "sitdrum", "s": 1.08},
-     {"type": "prop", "kind": "drum", "x": 705, "y": 650, "s": 1.08},
-     {"type": "figure", "cast": "tess", "x": 846, "floor": 650, "pose": "sing", "expr": "talk", "s": 1.08},
-     {"type": "prop", "kind": "notes", "x": 824, "y": 358, "params": {"kind": "both"}, "s": 1.08}
-    ] }
+  {
+   "name": "Number time",
+   "notes": "The room is the Room wall and Ground pieces from the Scenery pack, locked so a tap on the page never moves them (unlock in Layers). A desk drawn in front of a child hides the legs: arrange the order in Layers. Select anyone and drag the dots to repose them.",
+   "items": [
+    {
+     "type": "prop",
+     "kind": "scenery-wall",
+     "x": 500,
+     "y": 600,
+     "params": {
+      "paper": "dots",
+      "window": false,
+      "door": false,
+      "width": 1000,
+      "height": 600
+     },
+     "locked": true
+    },
+    {
+     "type": "prop",
+     "kind": "scenery-ground",
+     "x": 500,
+     "y": 750,
+     "params": {
+      "kind": "floor",
+      "width": 1000,
+      "depth": 150
+     },
+     "locked": true
+    },
+    {
+     "type": "prop",
+     "kind": "school-door",
+     "x": 105,
+     "y": 700
+    },
+    {
+     "type": "prop",
+     "kind": "home-clock",
+     "x": 300,
+     "y": 210,
+     "params": {
+      "hour": 9,
+      "minute": 0
+     }
+    },
+    {
+     "type": "prop",
+     "kind": "scenery-window",
+     "x": 470,
+     "y": 290,
+     "params": {
+      "curtains": false
+     }
+    },
+    {
+     "type": "prop",
+     "kind": "numbers",
+     "x": 850,
+     "y": 300,
+     "s": 0.62,
+     "params": {
+      "text": "1 2 3 4 5"
+     }
+    },
+    {
+     "type": "figure",
+     "cast": "kai",
+     "x": 235,
+     "floor": 705,
+     "pose": "walk",
+     "s": 1.15
+    },
+    {
+     "type": "prop",
+     "kind": "school-backpack",
+     "x": 482,
+     "y": 740,
+     "s": 0.65
+    },
+    {
+     "type": "figure",
+     "cast": "tess",
+     "x": 385,
+     "floor": 715,
+     "pose": "sitread",
+     "s": 1.3
+    },
+    {
+     "type": "prop",
+     "kind": "table",
+     "x": 385,
+     "y": 715,
+     "s": 0.85,
+     "params": {
+      "style": "desk",
+      "width": 200
+     }
+    },
+    {
+     "type": "figure",
+     "cast": "finn",
+     "x": 585,
+     "floor": 715,
+     "pose": "sittable",
+     "s": 1.3
+    },
+    {
+     "type": "prop",
+     "kind": "table",
+     "x": 585,
+     "y": 715,
+     "s": 0.85,
+     "params": {
+      "style": "desk",
+      "width": 200
+     }
+    },
+    {
+     "type": "figure",
+     "cast": "reyes",
+     "x": 780,
+     "floor": 705,
+     "pose": "point",
+     "s": 1.15
+    }
+   ]
+  },
+  {
+   "name": "Clay and stamps",
+   "notes": "Ravi (with his wheelchair) claps, Finn shapes a bowl on the wheel, Rosa stamps. Colours are per character; try the Page tab, then Drawing style.",
+   "items": [
+    {
+     "type": "prop",
+     "kind": "scenery-wall",
+     "x": 500,
+     "y": 600,
+     "params": {
+      "paper": "plain",
+      "window": false,
+      "door": false,
+      "width": 1000,
+      "height": 600
+     },
+     "locked": true
+    },
+    {
+     "type": "prop",
+     "kind": "scenery-ground",
+     "x": 500,
+     "y": 750,
+     "params": {
+      "kind": "floor",
+      "width": 1000,
+      "depth": 150
+     },
+     "locked": true
+    },
+    {
+     "type": "prop",
+     "kind": "scenery-window",
+     "x": 150,
+     "y": 290,
+     "params": {
+      "curtains": true
+     }
+    },
+    {
+     "type": "prop",
+     "kind": "stool",
+     "x": 330,
+     "y": 705,
+     "s": 1.1
+    },
+    {
+     "type": "figure",
+     "cast": "finn",
+     "x": 330,
+     "floor": 705,
+     "pose": "sittable",
+     "s": 1.1
+    },
+    {
+     "type": "prop",
+     "kind": "potterywheel",
+     "x": 420,
+     "y": 715,
+     "s": 1.3,
+     "params": {
+      "clay": "bowl"
+     }
+    },
+    {
+     "type": "prop",
+     "kind": "stamppaper",
+     "x": 660,
+     "y": 380,
+     "s": 1.0,
+     "params": {
+      "width": 220,
+      "shape": "mixed"
+     }
+    },
+    {
+     "type": "figure",
+     "cast": "rosa",
+     "x": 660,
+     "floor": 715,
+     "pose": "sittable",
+     "s": 1.1
+    },
+    {
+     "type": "prop",
+     "kind": "table",
+     "x": 660,
+     "y": 715,
+     "s": 1.1,
+     "params": {
+      "style": "table",
+      "width": 300
+     }
+    },
+    {
+     "type": "prop",
+     "kind": "claypot",
+     "x": 580,
+     "y": 585,
+     "s": 0.9,
+     "params": {
+      "count": 2
+     }
+    },
+    {
+     "type": "prop",
+     "kind": "stamps",
+     "x": 740,
+     "y": 585,
+     "s": 0.9
+    },
+    {
+     "type": "prop",
+     "kind": "splats",
+     "x": 215,
+     "y": 725,
+     "s": 0.75
+    },
+    {
+     "type": "figure",
+     "cast": "ravi",
+     "x": 880,
+     "floor": 705,
+     "pose": "sitclap",
+     "s": 1.05
+    },
+    {
+     "type": "figure",
+     "cast": "tess",
+     "x": 105,
+     "floor": 705,
+     "pose": "cheer",
+     "s": 1.1
+    }
+   ]
+  }
  ]
 }

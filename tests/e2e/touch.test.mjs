@@ -124,7 +124,11 @@ test('touch handles: every handle has a 44 px grab area behind it, and a finger 
 // ---- gestures: several fingers, long-press, palm, hand tool ----
 const touchEvt = (cdp, type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id })) });
 const CLASSROOM = () => { restore(STORE.fresh('project:sample-classroom')); app.page = 0; setPreview(false); renderAll(); commit(); };
-const tableSpot = async (page) => page.evaluate(() => { const it = pg().items.find((i) => i.kind === 'table'); const b = document.querySelector(`#items [data-id="${it.id}"]`).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2 - 40, it.id]; }); // on the tabletop line
+// a point that really lands on the first table (nearest the tabletop line first), whatever else the sample puts in front of it
+const tableSpot = async (page) => page.evaluate(() => { const it = pg().items.find((i) => i.kind === 'table'); const b = document.querySelector(`#items [data-id="${it.id}"]`).getBoundingClientRect(); const c = [];
+  for (let u = 0; u <= 10; u++) for (let v = 0; v <= 10; v++) c.push([b.x + b.width * (0.05 + 0.09 * u), b.y + b.height * (0.05 + 0.09 * v)]);
+  const goal = [b.x + b.width / 2, b.y + b.height / 2 - 40]; c.sort((p, q) => Math.hypot(p[0] - goal[0], p[1] - goal[1]) - Math.hypot(q[0] - goal[0], q[1] - goal[1]));
+  const hit = c.find(([x, y]) => { const g = document.elementFromPoint(x, y)?.closest('[data-id]'); return g && g.dataset.id === it.id; }) || goal; return [hit[0], hit[1], it.id]; });
 const view = (page) => page.evaluate(() => ({ z: app.view.z, cx: app.view.cx, cy: app.view.cy }));
 const same = async (page, before) => assert.equal(JSON.stringify(await items(page)), before, 'the page is untouched');
 

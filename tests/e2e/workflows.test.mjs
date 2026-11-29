@@ -88,11 +88,11 @@ test('export: PNG and SVG download with the expected names and content', { skip 
   const { page } = await fresh(`restore(STORE.fresh('project:sample-classroom')); app.page = 0; renderAll();`);
   await page.click('#open-export'); await page.uncheck('input[name="ask"]', { force: true }); await page.check('input[name="scale"][value="1"]');
   let [dl] = await Promise.all([page.waitForEvent('download'), page.click('#do-export')]);
-  assert.match(dl.suggestedFilename(), /^p01-reading-time-crayon\.png$/);
+  assert.match(dl.suggestedFilename(), /^p01-number-time-crayon\.png$/);
   const buf = fs.readFileSync(await dl.path()); assert.equal(buf.subarray(1, 4).toString(), 'PNG');
   await page.check('input[name="fmt"][value="svg"]'); await page.selectOption('#ex-look', 'clean'); await page.check('input[name="bg"][value="paper"]');
   [dl] = await Promise.all([page.waitForEvent('download'), page.click('#do-export')]);
-  assert.match(dl.suggestedFilename(), /^p01-reading-time-clean-white\.svg$/);
+  assert.match(dl.suggestedFilename(), /^p01-number-time-clean-white\.svg$/);
   const svg = fs.readFileSync(await dl.path(), 'utf8'); assert.match(svg, /^<svg /); assert.ok(!/crayon-grain/.test(svg.replace(/<defs>[\s\S]*?<\/defs>/, '')), 'clean export has no styled strokes');
   await page.close();
 });

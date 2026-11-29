@@ -61,7 +61,7 @@ test('it finds and does things: styles, characters, props, text, shapes, samples
   const { page, errs, context } = await open(CLASSROOM); const run = async (q, first) => { await search(page, q); const o = await options(page); assert.ok(o.length && (!first || new RegExp(first, 'i').test(o[0])), `"${q}" -> ${o[0]}`); await page.keyboard.press('Enter'); await page.waitForTimeout(80); };
   await run('marker', 'Marker'); assert.equal(await page.evaluate(() => app.P.settings.style), 'marker');
   await run('add character kai', 'Kai'); assert.equal(await page.evaluate(() => pg().items.some((i) => i.cast === 'kai')), true);
-  await run('add prop table', 'table'); assert.equal(await page.evaluate(() => pg().items.filter((i) => i.kind === 'table').length), 2);
+  const tables0 = await page.evaluate(() => pg().items.filter((i) => i.kind === 'table').length); await run('add prop table', 'table'); assert.equal(await page.evaluate(() => pg().items.filter((i) => i.kind === 'table').length), tables0 + 1);
   await run('add text title', 'Title'); assert.equal(await page.evaluate(() => pg().items.some((i) => i.type === 'text' && i.text === 'Title')), true); await page.keyboard.press('Escape');
   await run('add a circle', 'circle'); assert.equal(await page.evaluate(() => pg().items.some((i) => i.type === 'shape' && i.shape === 'circle')), true);
   await run('draw an arrow', 'arrow'); assert.equal(await page.evaluate(() => app.tool), 'arrow'); await page.evaluate(() => setTool(null));
@@ -140,8 +140,8 @@ test('reduced motion: the overlays do not animate', { skip }, async () => {
 test('the list is never stale: a menu closed with nothing picked does not leave its items greyed out, and ticks follow what is on now', { skip }, async () => {
   const { page, errs, context } = await open(CLASSROOM);
   await page.click('#btn-edit'); await page.keyboard.press('Escape'); // the Edit menu was last looked at with nothing picked: Group is greyed out in it
-  await page.evaluate(() => select(pg().items.slice(0, 2).map((i) => i.id))); await search(page, 'group'); const o = await options(page); assert.ok(o.length && /^Group/.test(o[0]), 'Group is offered: ' + o[0]); await page.keyboard.press('Enter'); await page.waitForTimeout(80);
-  assert.equal(await page.evaluate(() => new Set(pg().items.filter((i) => app.sel.includes(i.id)).map((i) => i.group)).size === 1 && !!pg().items[0].group), true, 'and it groups');
+  await page.evaluate(() => select(pg().items.filter((i) => !i.locked).slice(0, 2).map((i) => i.id))); await search(page, 'group'); const o = await options(page); assert.ok(o.length && /^Group/.test(o[0]), 'Group is offered: ' + o[0]); await page.keyboard.press('Enter'); await page.waitForTimeout(80);
+  assert.equal(await page.evaluate(() => new Set(pg().items.filter((i) => app.sel.includes(i.id)).map((i) => i.group)).size === 1 && !!pg().items.find((i) => app.sel.includes(i.id)).group), true, 'and it groups');
   await page.evaluate(() => hideDetails()); await page.click('#details-toggle'); await search(page, 'details panel'); assert.equal(await page.locator('#pal-list [role=option] >> nth=0').locator('.pal-tick svg').count(), 1, 'Details opened from the ribbon button shows its tick'); await page.keyboard.press('Escape');
   await page.evaluate(() => hideDetails()); await search(page, 'details panel'); assert.equal(await page.locator('#pal-list [role=option] >> nth=0').locator('.pal-tick svg').count(), 0, 'and no tick when it is closed'); await page.keyboard.press('Escape');
   await page.evaluate(() => select([])); await search(page, 'duplicate'); assert.equal(await page.evaluate(() => document.querySelector('#pal-list [role=option]').getAttribute('aria-disabled')), 'true', 'Duplicate is greyed out when nothing is picked'); await page.keyboard.press('Escape');

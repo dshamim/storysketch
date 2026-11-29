@@ -9,6 +9,7 @@ Versioning: `MAJOR.MINOR.PATCH` in `src/core/version.js`.
 - **New default colours and accessories for the built-in characters**, and new names for them (Kai, Rosa, Ravi, Ms Reyes, Tess, Finn, Nia, Eli, Hana, June, Theo, Ines and the example, Priya): hair colours, some hats, scarves, glasses and an apron. The wheelchair user (Ravi) is unchanged apart from colour. The sample projects use them, so they look different too.
 - **New default colours for 51 props** (classroom, arts, furniture, decoration and airport sets): wood, metal and paper tones, book covers, paint pots, curtains, the sun and more. Plants stay green.
 - **Saved projects are not affected.** A project stores its own copy of every character and the colours of every prop on the page, so existing files draw exactly as before.
+- **A new "Busy classroom" sample**: a room built from the scenery pieces (wall, floor, door, window, clock, number chart) with desks, plus a clay and stamping corner (pottery wheel, clay pots, stamps, stamped paper, paint splats). The wall and floor are locked so a tap never moves them.
 - Tests: the golden fixtures now use a frozen cast and prop colours (`tests/fixtures/golden-cast.json`), so changing the built-in look never needs a golden to be regenerated. An accessory colour swatch in the designer is now 24 px high (it was 22).
 
 ## 0.22.0 — 2026-11-26 — new interface, text and shapes, and the Home, School and Park prop kits
